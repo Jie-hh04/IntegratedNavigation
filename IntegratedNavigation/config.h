@@ -8,9 +8,9 @@
 struct Config {
     // 文件路径配置
     std::string staicImuFilePath = "E:\\综合实习\\floatData\\static-17.ASC";
-    std::string allanVarianceFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data\\static_imu_allan_variance.csv";
     std::string initialAlignmentFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data\\initial_alignment_EulerAngle.csv";
-    std::string imuFilePath = "E:\\综合实习\\floatData\\dynamic-17.ASC";
+    std::string imuFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\IntegratedNavigation\\tools\\data\\after\\dynamic-17_type2.csv";
+    //std::string imuFilePath = "E:\\综合实习\\floatData\\dynamic-17.ASC";
     std::string gnssFilePath = "E:\\综合实习\\POSMind\\posmind_software(setup)\\工程文件\\gnss结果\\Export\\gnss-17.ASC";
     std::string refFilePath = "dataset/REF_NAV.nav";
     std::string outputFolder = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data";

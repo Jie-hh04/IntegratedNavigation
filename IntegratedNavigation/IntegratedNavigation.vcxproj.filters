@@ -21,9 +21,6 @@
     <ClCompile Include="IMUData.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="Alignment.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="Attitude_Update.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
@@ -54,9 +51,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IMUData.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="Alignment.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Attitude_Update.h">

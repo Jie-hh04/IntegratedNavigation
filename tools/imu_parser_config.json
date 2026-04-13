@@ -1,0 +1,20 @@
+{
+  "conversion_type": "1",
+  "before_dir": "data/before",
+  "after_dir": "data/after",
+  "overwrite_existing": false,
+  "recursive_scan": true,
+  "type1_acc_scale": 3.74094009399414e-06,
+  "type1_gyro_scale": 3.0517578125e-05,
+  "type2_acc_scale": 2.99275207519531e-08,
+  "type2_gyro_scale": 2.44140625e-07,
+  "gyro_deg_to_rad": 0.017453292519943295,
+  "input_extensions": [
+    ".txt",
+    ".csv",
+    ".log",
+    ".imu",
+    ".dat",
+    ".asc"
+  ]
+}

@@ -19,11 +19,6 @@ int main() {
     //获取配置文件
     Config config;
 
-    ////对两小时静态数据进行Allan方差处理
-    //IMUDataParser StaticParser;
-
-    //StaticParser.processStaticDataForAllanVariance(config);
-
     ////初始对准
     //Alignment InitialAlignment;
 

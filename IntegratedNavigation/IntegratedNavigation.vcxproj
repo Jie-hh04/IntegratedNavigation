@@ -135,7 +135,6 @@
     <ClCompile Include="GNSSData.cpp" />
     <ClCompile Include="GNSSUpdate.cpp" />
     <ClCompile Include="IMUData.cpp" />
-    <ClCompile Include="Alignment.cpp" />
     <ClCompile Include="Initialize.cpp" />
     <ClCompile Include="INSUpdate.cpp" />
     <ClCompile Include="LocationUpdate.cpp" />
@@ -150,7 +149,6 @@
     <ClInclude Include="GNSSData.h" />
     <ClInclude Include="GNSSUpdate.h" />
     <ClInclude Include="IMUData.h" />
-    <ClInclude Include="Alignment.h" />
     <ClInclude Include="Attitude_Update.h" />
     <ClInclude Include="Initialize.h" />
     <ClInclude Include="INSUpdate.h" />
