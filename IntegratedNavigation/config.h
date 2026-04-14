@@ -7,12 +7,11 @@
 
 struct Config {
     // 文件路径配置
-    std::string staicImuFilePath = "E:\\综合实习\\floatData\\static-17.ASC";
-    std::string initialAlignmentFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data\\initial_alignment_EulerAngle.csv";
-    std::string imuFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\IntegratedNavigation\\tools\\data\\after\\dynamic-17_type2.csv";
-    //std::string imuFilePath = "E:\\综合实习\\floatData\\dynamic-17.ASC";
-    std::string gnssFilePath = "E:\\综合实习\\POSMind\\posmind_software(setup)\\工程文件\\gnss结果\\Export\\gnss-17.ASC";
-    std::string refFilePath = "dataset/REF_NAV.nav";
+    //std::string staicImuFilePath = "E:\\综合实习\\floatData\\static-17.ASC";
+    //std::string initialAlignmentFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data\\initial_alignment_EulerAngle.csv";
+    std::string imuFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\IntegratedNavigation\\imudataTrans\\ROVE_20250321_02_K40_01_trans.csv";
+    std::string gnssFilePath = "C:\\Users\\DELL\\Desktop\\gnssDataTrans\\data\\after\\k40.ASC";
+    //std::string refFilePath = "dataset/REF_NAV.nav";
     std::string outputFolder = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data";
     std::string calRes = "dataset/NavResult.nav";
 
@@ -22,17 +21,18 @@ struct Config {
     bool useGnss = true;
     double pauseDuration = 0;
     int between2Pause = 300;
+    double pauseTriggerWindow = 10;
     bool useZaru = false;
     bool useZupt = false;
     int zeroUpdateTimes = 1;
-    int sampleRate = 125;
+    int sampleRate = 200;
 
     // 初始信息配置
     double startTime = 0.0;
     double endTime = INFINITY;
 
     // 位置、速度、姿态初始值 [纬度, 经度, 高度]
-    std::vector<double> initPos = { 30.5366070787 , 114.3554488095 , 13.432 }; // [deg, deg, m]
+    std::vector<double> initPos = { 30.4048644334, 114.1570347503 , 11.678 }; // [deg, deg, m]
     std::vector<double> initVel = { 0.00, 0.00, 0.00 }; // [m/s]
     std::vector<double> initAtt = { 0,0,0 }; // [deg]
 

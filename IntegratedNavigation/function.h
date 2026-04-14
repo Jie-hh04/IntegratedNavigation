@@ -70,7 +70,7 @@ public:
     static double getRn(double phi);
 
     /**
-     * IMU数据插值
+     * IMU数据插值函数，利用上一历元和下一历元的IMU数据，来插值出GNSS数据时间下的IMU数据
      * @param lastimu 上一时刻IMU数据 [时间戳; 角速度(3); 加速度(3)]
      * @param thisimu 当前时刻IMU数据 [时间戳; 角速度(3); 加速度(3)]
      * @param intertime 插值时间点

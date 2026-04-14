@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9013ae79-296c-4760-9fe5-f2425b1aca65" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/../IntegratedNavigation/IMUData.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../IntegratedNavigation/IMUData.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../IntegratedNavigation/IMUData.h" beforeDir="false" afterPath="$PROJECT_DIR$/../IntegratedNavigation/IMUData.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../IntegratedNavigation/IntegratedNavigation.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../IntegratedNavigation/IntegratedNavigation.vcxproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../IntegratedNavigation/IntegratedNavigation.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../IntegratedNavigation/IntegratedNavigation.vcxproj.filters" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../IntegratedNavigation/config.h" beforeDir="false" afterPath="$PROJECT_DIR$/../IntegratedNavigation/config.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../IntegratedNavigation/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../IntegratedNavigation/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,16 +25,16 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.convert_imu_data.executor&quot;: &quot;Run&quot;,
-    &quot;Python.imu_data_parser.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/DEMO/c-cpp_projects/Integrated_Internship/IntegratedNavigation/tools/data/before&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.convert_imu_data.executor": "Run",
+    "Python.imu_data_parser.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "dev",
+    "last_opened_file_path": "E:/DEMO/c-cpp_projects/Integrated_Internship/DataVisualization"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="E:\DEMO\c-cpp_projects\Integrated_Internship\IntegratedNavigation\tools\data\before" />
