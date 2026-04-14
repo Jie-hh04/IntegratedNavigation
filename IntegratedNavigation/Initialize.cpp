@@ -5,6 +5,11 @@
 using namespace Eigen;
 
 std::pair<KalmanFilter, NavState> NavStateAndKf::Initialize(const Config& cfg) {
+
+    if (cfg.corrTime <= 0.0) {
+        throw std::runtime_error("cfg.corrTime must be positive.");
+    }
+
     // 卡尔曼滤波器参数初始化
     KalmanFilter kf;
     kf.RANK = 21;
@@ -82,18 +87,22 @@ std::pair<KalmanFilter, NavState> NavStateAndKf::Initialize(const Config& cfg) {
 
 IMUData NavStateAndKf::compensateIMUerror(const IMUData& thisimu, const NavState& navstate, double imudt) {
 
+    // 先完整复制，保留时间戳和其他字段
+    IMUData newImuData = thisimu;
+
     // 构建陀螺仪和加速度计测量向量
     Eigen::Vector3d gyro(thisimu.gyro_x, thisimu.gyro_y, thisimu.gyro_z);
     Eigen::Vector3d acc(thisimu.acc_x, thisimu.acc_y, thisimu.acc_z);
 
-    // 应用偏置校正和比例因子补偿
-    gyro = (gyro - imudt * navstate.gyrbias).cwiseQuotient(Eigen::Vector3d::Ones() + navstate.gyrscale);
+    // 比例因子补偿分母
+    Eigen::Vector3d gyroScaleDen = Eigen::Vector3d::Ones() + navstate.gyrscale;
+    Eigen::Vector3d accScaleDen = Eigen::Vector3d::Ones() + navstate.accscale;
 
-    // 应用偏置校正和比例因子补偿
-    acc = (acc - imudt * navstate.accbias).cwiseQuotient(Eigen::Vector3d::Ones() + navstate.accscale);
+    // 这里默认假设 IMUData 存的是“增量”
+    gyro = (gyro - imudt * navstate.gyrbias).cwiseQuotient(gyroScaleDen);
+    acc = (acc - imudt * navstate.accbias).cwiseQuotient(accScaleDen);
 
-    // 更新IMU数据结构
-    IMUData newImuData;
+    // 回写补偿后的 IMU 数据
     newImuData.gyro_x = gyro(0);
     newImuData.gyro_y = gyro(1);
     newImuData.gyro_z = gyro(2);

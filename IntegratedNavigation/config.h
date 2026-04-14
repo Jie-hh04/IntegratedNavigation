@@ -11,7 +11,7 @@ struct Config {
     //std::string initialAlignmentFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data\\initial_alignment_EulerAngle.csv";
     std::string imuFilePath = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\IntegratedNavigation\\imudataTrans\\ROVE_20250321_02_K40_01_trans.csv";
     std::string gnssFilePath = "C:\\Users\\DELL\\Desktop\\gnssDataTrans\\data\\after\\k40.ASC";
-    //std::string refFilePath = "dataset/REF_NAV.nav";
+    std::string refFilePath = "dataset/REF_NAV.nav";
     std::string outputFolder = "E:\\DEMO\\c-cpp_projects\\Integrated_Internship\\DataVisualization\\result_data";
     std::string calRes = "dataset/NavResult.nav";
 
@@ -30,6 +30,7 @@ struct Config {
     // 初始信息配置
     double startTime = 0.0;
     double endTime = INFINITY;
+    double eps = 1e-6;
 
     // 位置、速度、姿态初始值 [纬度, 经度, 高度]
     std::vector<double> initPos = { 30.4048644334, 114.1570347503 , 11.678 }; // [deg, deg, m]
@@ -39,28 +40,29 @@ struct Config {
     //0.033787, 0.108279, 33.000381
 
     // 传感器偏差和比例因子初始值
-    std::vector<double> initGyrBias = { 1400, -6000, 1200 }; // [deg/h]
-    std::vector<double> initAccBias = { 1200, 7900, -2200 }; // [mGal]
-    std::vector<double> initGyrScale = { 0, 0, -0 }; // [ppm]
+    std::vector<double> initGyrBias = { 0,0,0 }; // [deg/h]
+    std::vector<double> initAccBias = { 0,0,0 }; // [mGal]
+    std::vector<double> initGyrScale = { 0, 0, 0 }; // [ppm]
     std::vector<double> initAccScale = { 0, 0, 0 }; // [ppm]
 
-    // 初始方差
-    std::vector<double> initPosStd = { 0.011, 0.014, 0.033 }; // [m]
-    std::vector<double> initVelStd = { 0.052, 0.068, 0.153 }; // [m/s]
-    std::vector<double> initAttStd = { 0.1, 0.1, 0.5 }; // [deg]
-    std::vector<double> initGyrBiasStd = { 50, 50, 50 }; // [deg/h]
-    std::vector<double> initAccBiasStd = { 250, 250, 250 }; // [mGal]
-    std::vector<double> initGyrScaleStd = { 1000, 1000, 1000 }; // [deg/h]
-    std::vector<double> initAccScaleStd = { 1000, 1000, 1000 }; // [deg/h]
+    // 初始方差（标准差）
+    std::vector<double> initPosStd = { 5.0, 5.0, 10.0 };        // [m]
+    std::vector<double> initVelStd = { 0.5, 0.5, 1.0 };         // [m/s]
+    std::vector<double> initAttStd = { 5.0, 5.0, 10.0 };        // [deg]
+
+    std::vector<double> initGyrBiasStd = { 300, 300, 300 };     // [deg/h]
+    std::vector<double> initAccBiasStd = { 5000, 5000, 5000 };  // [mGal]
+    std::vector<double> initGyrScaleStd = { 3000, 3000, 3000 }; // [ppm]
+    std::vector<double> initAccScaleStd = { 3000, 3000, 3000 }; // [ppm]
 
     // 过程噪声
-    double gyrARW = 0.24; // [deg/s/sqrt(h)]
-    double accVRW = 0.24; // [m/s/sqrt(h)]
-    double gyrBiasStd = 50; // [deg/h]
-    double accBiasStd = 250; // [mGal]
-    double gyrScaleStd = 600; // [ppm]
-    double accScaleStd = 1000; // [ppm]
-    double corrTime = 1; // [h]
+    double gyrARW = 1.0;        // [deg/sqrt(h)]
+    double accVRW = 0.2;        // [m/s/sqrt(h)]
+    double gyrBiasStd = 300;    // [deg/h]
+    double accBiasStd = 5000;   // [mGal]
+    double gyrScaleStd = 1000;  // [ppm]
+    double accScaleStd = 1000;  // [ppm]
+    double corrTime = 1.0;      // [h]
 
     // 安装参数
     std::vector<double> antLever = { 0.08, -0.1, -1.2 }; // [m]

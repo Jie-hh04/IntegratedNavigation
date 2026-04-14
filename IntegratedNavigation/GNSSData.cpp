@@ -155,9 +155,9 @@ std::vector<GnssData> GnssDataParser::ReadFile(const std::string& file_path) {
     std::string line;
     bool is_header = true; // 标记是否为标题行
 
-    // 跳过前两行标题
+     //跳过前两行标题
     for (int i = 0; i < 2 && std::getline(input_file, line); i++) {
-        std::cout << "跳过标题行: " << line << std::endl;
+        //std::cout << "跳过标题行: " << line << std::endl;
     }
 
     while (std::getline(input_file, line)) {
@@ -175,7 +175,7 @@ std::vector<GnssData> GnssDataParser::ReadFile(const std::string& file_path) {
     }
 
     input_file.close();
-    std::cout << "读取GNSS数据成功! 共读取 " << dataset.size() << " 条记录" << std::endl;
+    //std::cout << "读取GNSS数据成功! 共读取 " << dataset.size() << " 条记录" << std::endl;
     return dataset;
 }
 
@@ -198,6 +198,11 @@ bool GnssDataSet::loadGnssData(const Config& cfg)
     starttime = OriginalDataset[0].GetTimeStamp();
 
     endtime = OriginalDataset.back().GetTimeStamp();
+
+    std::cout << "[GNSSDataset::loadGnssData] loaded " << gnssDataset.size()
+        << " imu records from: " << cfg.gnssFilePath << std::endl;
+    std::cout << "[GNSSDataset::loadGnssData] time range: ["
+        << starttime << ", " << endtime << "]" << std::endl;
 
     return true;
 

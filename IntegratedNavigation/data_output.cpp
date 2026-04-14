@@ -77,68 +77,185 @@ ResultPaths createResultFiles(const Config& cfg) {
 
     return paths;
 }
-void saveNavigationData(const NavState& navstate, const KalmanFilter& kf,
-    std::ofstream& navfp, std::ofstream& imuerrfp, std::ofstream& stdfp) {
-
+void saveNavigationData(const NavState& navstate,
+    const KalmanFilter& kf,
+    std::ofstream& navfp,
+    std::ofstream& imuerrfp,
+    std::ofstream& stdfp) {
     Function::Parameters param;
 
-    // 设置输出精度
+    // 基本检查
+    if (!navfp.is_open() || !imuerrfp.is_open() || !stdfp.is_open()) {
+        throw std::runtime_error("One or more output file streams are not open.");
+    }
+
+    if (kf.P.rows() < 21 || kf.P.cols() < 21) {
+        throw std::runtime_error("Kalman filter covariance matrix P must be at least 21x21.");
+    }
+
+    // 设置统一输出格式
     auto setupStream = [](std::ofstream& stream) {
-        stream << std::fixed;
+        stream.setf(std::ios::fixed);
         };
     setupStream(navfp);
     setupStream(imuerrfp);
     setupStream(stdfp);
 
-    // 写入导航结果
-    Eigen::Matrix<double, 11, 1> nav = Eigen::Matrix<double, 11, 1>::Zero();
-    nav(1) = navstate.time;
-    nav.segment(2, 3) << navstate.pos(0) * param.R2D,
-        navstate.pos(1)* param.R2D,
-        navstate.pos(2);
-    nav.segment(5, 3) = navstate.vel;
-    nav.segment(8, 3) = navstate.att * param.R2D;
+    // 仅在文件为空时写入表头
+    auto writeHeaderIfNeeded = [](std::ofstream& stream, const std::string& header) {
+        std::streampos pos = stream.tellp();
+        if (pos == std::streampos(0)) {
+            stream << header << "\n";
+        }
+        };
 
-    navfp << std::setw(2) << 1 << " "
-        << std::setw(12) << std::setprecision(6) << nav(1) << " "
-        << std::setw(12) << std::setprecision(8) << nav(2) << " "
-        << std::setw(12) << nav(3) << " "
-        << std::setw(8) << std::setprecision(4) << nav(4) << " "
-        << std::setw(8) << nav(5) << " "
-        << std::setw(8) << nav(6) << " "
-        << std::setw(8) << nav(7) << " "
-        << std::setw(8) << nav(8) << " "
-        << std::setw(8) << nav(9) << " "
-        << std::setw(8) << nav(10) << "\n";
+    writeHeaderIfNeeded(
+        navfp,
+        "time_s,lat_deg,lon_deg,height_m,"
+        "vel_n_mps,vel_e_mps,vel_d_mps,"
+        "roll_deg,pitch_deg,yaw_deg"
+    );
 
-    // 写入IMU误差
-    Eigen::Matrix<double, 13, 1> imuerror = Eigen::Matrix<double, 13, 1>::Zero();
-    imuerror(0) = navstate.time;
-    imuerror.segment(1, 3) = navstate.gyrbias * param.R2D * 3600;
-    imuerror.segment(4, 3) = navstate.accbias * 1e5;
-    imuerror.segment(7, 3) = navstate.gyrscale * 1e6;
-    imuerror.segment(10, 3) = navstate.accscale * 1e6;
+    writeHeaderIfNeeded(
+        imuerrfp,
+        "time_s,"
+        "gyr_bias_x_degph,gyr_bias_y_degph,gyr_bias_z_degph,"
+        "acc_bias_x_mGal,acc_bias_y_mGal,acc_bias_z_mGal,"
+        "gyr_scale_x_ppm,gyr_scale_y_ppm,gyr_scale_z_ppm,"
+        "acc_scale_x_ppm,acc_scale_y_ppm,acc_scale_z_ppm"
+    );
 
-    for (int i = 0; i < 13; ++i) {
-        imuerrfp << (i == 0 ? std::setprecision(6) : std::setprecision(4))
-            << std::setw(i == 0 ? 12 : 8) << imuerror(i);
+    writeHeaderIfNeeded(
+        stdfp,
+        "time_s,"
+        "pos_std_x_m,pos_std_y_m,pos_std_z_m,"
+        "vel_std_x_mps,vel_std_y_mps,vel_std_z_mps,"
+        "att_std_x_deg,att_std_y_deg,att_std_z_deg,"
+        "gyr_bias_std_x_degph,gyr_bias_std_y_degph,gyr_bias_std_z_degph,"
+        "acc_bias_std_x_mGal,acc_bias_std_y_mGal,acc_bias_std_z_mGal,"
+        "gyr_scale_std_x_ppm,gyr_scale_std_y_ppm,gyr_scale_std_z_ppm,"
+        "acc_scale_std_x_ppm,acc_scale_std_y_ppm,acc_scale_std_z_ppm"
+    );
+
+    // -----------------------------
+    // 1) 导航结果
+    // -----------------------------
+    const double time_s = navstate.time;
+    const double lat_deg = navstate.pos(0) * param.R2D;
+    const double lon_deg = navstate.pos(1) * param.R2D;
+    const double h_m = navstate.pos(2);
+
+    const double vel_n = navstate.vel(0);
+    const double vel_e = navstate.vel(1);
+    const double vel_d = navstate.vel(2);
+
+    const double roll_deg = navstate.att(0) * param.R2D;
+    const double pitch_deg = navstate.att(1) * param.R2D;
+    const double yaw_deg = navstate.att(2) * param.R2D;
+
+    navfp << std::setprecision(6) << time_s << ","
+        << std::setprecision(10) << lat_deg << ","
+        << std::setprecision(10) << lon_deg << ","
+        << std::setprecision(4) << h_m << ","
+        << std::setprecision(6) << vel_n << ","
+        << std::setprecision(6) << vel_e << ","
+        << std::setprecision(6) << vel_d << ","
+        << std::setprecision(6) << roll_deg << ","
+        << std::setprecision(6) << pitch_deg << ","
+        << std::setprecision(6) << yaw_deg
+        << "\n";
+
+    // -----------------------------
+    // 2) IMU误差
+    // navstate内部一般是:
+    // gyrbias  : rad/s
+    // accbias  : m/s^2
+    // gyrscale : 纯比例量
+    // accscale : 纯比例量
+    // 输出时转成:
+    // deg/h, mGal, ppm
+    // -----------------------------
+    const double gyr_bias_x_degph = navstate.gyrbias(0) * param.R2D * 3600.0;
+    const double gyr_bias_y_degph = navstate.gyrbias(1) * param.R2D * 3600.0;
+    const double gyr_bias_z_degph = navstate.gyrbias(2) * param.R2D * 3600.0;
+
+    const double acc_bias_x_mGal = navstate.accbias(0) * 1e5;
+    const double acc_bias_y_mGal = navstate.accbias(1) * 1e5;
+    const double acc_bias_z_mGal = navstate.accbias(2) * 1e5;
+
+    const double gyr_scale_x_ppm = navstate.gyrscale(0) * 1e6;
+    const double gyr_scale_y_ppm = navstate.gyrscale(1) * 1e6;
+    const double gyr_scale_z_ppm = navstate.gyrscale(2) * 1e6;
+
+    const double acc_scale_x_ppm = navstate.accscale(0) * 1e6;
+    const double acc_scale_y_ppm = navstate.accscale(1) * 1e6;
+    const double acc_scale_z_ppm = navstate.accscale(2) * 1e6;
+
+    imuerrfp << std::setprecision(6) << time_s << ","
+        << std::setprecision(6) << gyr_bias_x_degph << ","
+        << std::setprecision(6) << gyr_bias_y_degph << ","
+        << std::setprecision(6) << gyr_bias_z_degph << ","
+        << std::setprecision(6) << acc_bias_x_mGal << ","
+        << std::setprecision(6) << acc_bias_y_mGal << ","
+        << std::setprecision(6) << acc_bias_z_mGal << ","
+        << std::setprecision(6) << gyr_scale_x_ppm << ","
+        << std::setprecision(6) << gyr_scale_y_ppm << ","
+        << std::setprecision(6) << gyr_scale_z_ppm << ","
+        << std::setprecision(6) << acc_scale_x_ppm << ","
+        << std::setprecision(6) << acc_scale_y_ppm << ","
+        << std::setprecision(6) << acc_scale_z_ppm
+        << "\n";
+
+    // -----------------------------
+    // 3) 状态标准差 sqrt(diag(P))
+    // 状态顺序默认:
+    // [0:2]   pos error
+    // [3:5]   vel error
+    // [6:8]   att error
+    // [9:11]  gyr bias error
+    // [12:14] acc bias error
+    // [15:17] gyr scale error
+    // [18:20] acc scale error
+    // -----------------------------
+    double std_dev[21];
+    for (int i = 0; i < 21; ++i) {
+        double pii = kf.P(i, i);
+        if (pii < 0.0) {
+            // 避免数值误差导致 sqrt(负数)
+            pii = 0.0;
+        }
+        std_dev[i] = std::sqrt(pii);
     }
-    imuerrfp << "\n";
 
-    // 写入状态标准差
-    Eigen::Matrix<double, 1, 22> std_dev;
-    std_dev(0) = navstate.time;
-    for (int idx = 0; idx < 21; ++idx) {
-        std_dev(idx + 1) = sqrt(kf.P(idx, idx));
-    }
-    std_dev.segment(7, 3) *= param.R2D;
-    std_dev.segment(10, 3) *= param.R2D * 3600;
-    std_dev.segment(13, 3) *= 1e5;
-    std_dev.segment(16, 6) *= 1e6;
+    // 单位转换
+    // pos: m
+    // vel: m/s
+    // att: rad -> deg
+    std_dev[6] *= param.R2D;
+    std_dev[7] *= param.R2D;
+    std_dev[8] *= param.R2D;
 
-    for (int i = 0; i < 22; ++i) {
-        stdfp << (i == 0 ? std::setprecision(6) : std::setprecision(6))
-            << std::setw(i == 0 ? 12 : 8) << std_dev(i);
+    // gyr bias: rad/s -> deg/h
+    std_dev[9] *= param.R2D * 3600.0;
+    std_dev[10] *= param.R2D * 3600.0;
+    std_dev[11] *= param.R2D * 3600.0;
+
+    // acc bias: m/s^2 -> mGal
+    std_dev[12] *= 1e5;
+    std_dev[13] *= 1e5;
+    std_dev[14] *= 1e5;
+
+    // scale: -> ppm
+    std_dev[15] *= 1e6;
+    std_dev[16] *= 1e6;
+    std_dev[17] *= 1e6;
+    std_dev[18] *= 1e6;
+    std_dev[19] *= 1e6;
+    std_dev[20] *= 1e6;
+
+    stdfp << std::setprecision(6) << time_s;
+    for (int i = 0; i < 21; ++i) {
+        stdfp << "," << std::setprecision(6) << std_dev[i];
     }
     stdfp << "\n";
 }
